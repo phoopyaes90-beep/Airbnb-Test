@@ -91,4 +91,9 @@ const navlists = [
         href: "/stagger",
         color: "bg-lime-100 text-lime-700 border-lime-200 hover:bg-lime-200",
     },
+    {
+        title:"Tween Control",
+        href: "/tweenControl",
+        color: "bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200",
+    }
 ]

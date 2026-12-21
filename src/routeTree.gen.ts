@@ -14,6 +14,7 @@ import { Route as ControlCallbackIndexRouteImport } from './routes/control-callb
 import { Route as FirstAnimationIndexRouteImport } from './routes/firstAnimation/index'
 import { Route as LandingIndexRouteImport } from './routes/landing/index'
 import { Route as StaggerIndexRouteImport } from './routes/stagger/index'
+import { Route as TweenControlIndexRouteImport } from './routes/tweenControl/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const StaggerIndexRoute = StaggerIndexRouteImport.update({
   path: '/stagger/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TweenControlIndexRoute = TweenControlIndexRouteImport.update({
+  id: '/tweenControl/',
+  path: '/tweenControl/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/firstAnimation/': typeof FirstAnimationIndexRoute
   '/landing/': typeof LandingIndexRoute
   '/stagger/': typeof StaggerIndexRoute
+  '/tweenControl/': typeof TweenControlIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/firstAnimation': typeof FirstAnimationIndexRoute
   '/landing': typeof LandingIndexRoute
   '/stagger': typeof StaggerIndexRoute
+  '/tweenControl': typeof TweenControlIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,25 @@ export interface FileRoutesById {
   '/firstAnimation/': typeof FirstAnimationIndexRoute
   '/landing/': typeof LandingIndexRoute
   '/stagger/': typeof StaggerIndexRoute
+  '/tweenControl/': typeof TweenControlIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/control-callback/' | '/firstAnimation/' | '/landing/' | '/stagger/'
+    | '/'
+    | '/control-callback/'
+    | '/firstAnimation/'
+    | '/landing/'
+    | '/stagger/'
+    | '/tweenControl/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/control-callback' | '/firstAnimation' | '/landing' | '/stagger'
+  to:
+    | '/'
+    | '/control-callback'
+    | '/firstAnimation'
+    | '/landing'
+    | '/stagger'
+    | '/tweenControl'
   id:
     | '__root__'
     | '/'
@@ -76,6 +96,7 @@ export interface FileRouteTypes {
     | '/firstAnimation/'
     | '/landing/'
     | '/stagger/'
+    | '/tweenControl/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -84,6 +105,7 @@ export interface RootRouteChildren {
   FirstAnimationIndexRoute: typeof FirstAnimationIndexRoute
   LandingIndexRoute: typeof LandingIndexRoute
   StaggerIndexRoute: typeof StaggerIndexRoute
+  TweenControlIndexRoute: typeof TweenControlIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -123,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaggerIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tweenControl/': {
+      id: '/tweenControl/'
+      path: '/tweenControl'
+      fullPath: '/tweenControl/'
+      preLoaderRoute: typeof TweenControlIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -132,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   FirstAnimationIndexRoute: FirstAnimationIndexRoute,
   LandingIndexRoute: LandingIndexRoute,
   StaggerIndexRoute: StaggerIndexRoute,
+  TweenControlIndexRoute: TweenControlIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
