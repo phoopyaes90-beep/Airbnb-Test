@@ -7,7 +7,7 @@ import { routeTree } from './routeTree.gen'
 // Router create
 const router = createRouter({ routeTree })
 
-// TypeScript အတွက် Router ကို Register လုပ်ခြင်း (Type safety အတွက်)
+
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router
