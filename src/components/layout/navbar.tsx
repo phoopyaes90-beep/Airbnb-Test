@@ -1,49 +1,24 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   CircleUserRound,
-  Compass,
-  ConciergeBell,
+
   Globe,
   HelpCircle,
-  Hotel,
-  House,
+ 
   Menu,
   Search,
 } from "lucide-react";
 import type { NavItem } from "../../types/navType";
 import { useEffect, useRef, useState } from "react";
 import AuthModal from "../auth/AuthModal";
+import { navlists } from "./data/navlink";
+import NavbarSkeleton from "./ui/NavbarSkeleton";
 
+type NavbarProps = {
+  isLoading?: boolean;
+};
 
-const navlists: NavItem[] = [
-  {
-    title: "All",
-    href: "/",
-    icon: Globe,
-  },
-  {
-    title: "Homes",
-    href: "/homes",
-    icon: House,
-  },
-  {
-    title: "Hotels",
-    href: "/hotels",
-    icon: Hotel,
-  },
-  {
-    title: "Experiences",
-    href: "/experiences",
-    icon: Compass,
-  },
-  {
-    title: "Services",
-    href: "/services",
-    icon: ConciergeBell,
-  },
-];
-
-const Navbar = () => {
+const Navbar = ({ isLoading = false }: NavbarProps) => {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
@@ -87,6 +62,10 @@ const Navbar = () => {
     setIsAuthOpen(true);
   };
 
+  if (isLoading) {
+    return <NavbarSkeleton />;
+  }
+ 
   return (
     <>
       <header className="sticky top-0 z-50 w-full bg-gray-100">

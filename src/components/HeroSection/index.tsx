@@ -1,11 +1,29 @@
 import { useState } from "react";
 import { listingSections } from "./data";
 import ListingSection from "./ListingSection";
+import ListingSectionSkeleton from "../layout/ui/ListingSectionSkeleton";
 import AuthModal from "../auth/AuthModal";
 
 
-const HeroSection = () => {
+type HeroSectionProps = {
+  isLoading?: boolean;
+};
+
+const HeroSection = ({ isLoading = false }: HeroSectionProps) => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+
+  if (isLoading) {
+    return (
+      <div>
+        {listingSections.map((section) => (
+          <ListingSectionSkeleton
+            key={section.id}
+            cardCount={section.items.length || 6}
+          />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div>

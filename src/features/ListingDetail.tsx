@@ -1,12 +1,12 @@
 import { Link, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Star } from "lucide-react";
 import { listingSections } from "../components/HeroSection/data";
-// ကိုယ့် path အတိုင်း ပြင်ပါ
+
 
 const ListingDetail = () => {
   const { id } = useParams({ from: "/listing/$id" });
 
-  // မြို့အားလုံးထဲကနေ id တူတဲ့ listing ကို ရှာမယ်
+  
   const allListings = listingSections.flatMap((section) => section.items);
   const item = allListings.find((listing) => String(listing.id) === id);
 
