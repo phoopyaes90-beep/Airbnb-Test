@@ -1,10 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   CircleUserRound,
-
   Globe,
   HelpCircle,
- 
   Menu,
   Search,
 } from "lucide-react";
@@ -65,13 +63,11 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
   if (isLoading) {
     return <NavbarSkeleton />;
   }
- 
+
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-gray-100">
-        {/* Top Bar */}
+      <header className="sticky top-0 z-50 w-full bg-gray-100 font-sans antialiased">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
-          {/* Logo */}
           <Link to="/" className="shrink-0">
             <img
               src="/Frame(1).svg"
@@ -79,9 +75,7 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
               className="h-8 w-auto object-contain sm:h-9 lg:h-10"
             />
           </Link>
-
-          {/* Desktop Nav Links */}
-          <nav className="hidden flex-1 items-center justify-center gap-6 md:flex lg:gap-10">
+          <nav className="hidden flex-1 items-center justify-center gap-3 md:flex lg:gap-10">
             {navlists.map((nav) => {
               const Icon = nav.icon;
               const active = isNavActive(nav);
@@ -90,25 +84,40 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 <Link
                   key={nav.title}
                   to={nav.href}
-                  className={`relative flex items-center gap-2 py-4 text-[15px] transition font-[inherit] lg:gap-3 lg:py-5 lg:text-[17px] ${
+                  className={`group relative flex items-center gap-1 py-2 text-[15px] transition font-[inherit] lg:gap-1.5 lg:py-2.5 lg:text-[16px] ${
                     active
-                      ? "font-semibold text-gray-900 after:absolute after:bottom-0 after:left-1/2 after:h-[2.5px] after:w-14 after:-translate-x-1/2 after:rounded-full after:bg-gray-900"
-                      : "text-gray-500 hover:text-gray-900"
+                      ? "font-bold text-black after:absolute after:bottom-0 after:left-1/2 after:h-[3px] after:w-12 after:-translate-x-1/2 after:rounded-full after:bg-gray-900"
+                      : "font-medium text-gray-700 hover:text-black"
                   }`}
                 >
-                  <Icon size={24} strokeWidth={1.8} className="lg:h-7 lg:w-7" />
-                  <span>{nav.title}</span>
+                  {nav.image ? (
+                    <img
+                      src={nav.image}
+                      alt={nav.title}
+                      className={`h-10 w-10 shrink-0 object-contain transition-transform duration-200 lg:h-12 lg:w-12 ${
+                        active
+                          ? "scale-105 opacity-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
+                          : "opacity-80 group-hover:scale-105 group-hover:opacity-100"
+                      }`}
+                    />
+                  ) : Icon ? (
+                    <Icon size={24} strokeWidth={1.8} className="lg:h-7 lg:w-7" />
+                  ) : null}
+                  <span className={active ? "font-bold text-black" : "font-medium"}>
+                    {nav.title}
+                  </span>
                 </Link>
               );
             })}
           </nav>
-
-          {/* Right Actions */}
-          <div ref={menuRef} className="relative flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-4">
+          <div
+            ref={menuRef}
+            className="relative flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-4"
+          >
             <button
               type="button"
               onClick={openAuthFromMenu}
-              className="hidden rounded-full px-4 py-3 text-sm font-medium hover:bg-gray-200/70 lg:block"
+              className="hidden rounded-full px-4 py-3 text-[15px] font-semibold text-gray-900 hover:bg-gray-200/70 lg:block"
             >
               Become a host
             </button>
@@ -134,14 +143,12 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
             >
               <Menu size={19} />
             </button>
-
-            {/* Dropdown Menu */}
             {isMenuOpen && (
               <div className="absolute right-0 top-12 z-50 w-72 overflow-hidden rounded-2xl border border-gray-200 bg-white py-2 shadow-[0_12px_32px_rgba(0,0,0,0.14)]">
                 <button
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
-                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-gray-1020 transition hover:bg-gray-50"
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-gray-900 transition hover:bg-gray-50"
                 >
                   <Globe size={18} className="text-gray-600" />
                   <span>Languages & currency</span>
@@ -150,7 +157,7 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 <button
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
-                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-gray-1020 transition hover:bg-gray-50"
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-gray-900 transition hover:bg-gray-50"
                 >
                   <HelpCircle size={18} className="text-gray-600" />
                   <span>Help Center</span>
@@ -189,7 +196,7 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 <button
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block w-full px-4 py-2.5 text-left text-sm text-gray-1020 transition hover:bg-gray-50"
+                  className="block w-full px-4 py-2.5 text-left text-sm text-gray-900 transition hover:bg-gray-50"
                 >
                   Find a co-host
                 </button>
@@ -197,7 +204,7 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 <button
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block w-full px-4 py-2.5 text-left text-sm text-gray-1020 transition hover:bg-gray-50"
+                  className="block w-full px-4 py-2.5 text-left text-sm text-gray-900 transition hover:bg-gray-50"
                 >
                   Gift cards
                 </button>
@@ -207,7 +214,7 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 <button
                   type="button"
                   onClick={openAuthFromMenu}
-                  className="block w-full px-4 py-3 text-left text-sm font-medium text-gray-1020 transition hover:bg-gray-50"
+                  className="block w-full px-4 py-3 text-left text-sm font-medium text-gray-900 transition hover:bg-gray-50"
                 >
                   Log in or sign up
                 </button>
@@ -215,8 +222,6 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
             )}
           </div>
         </div>
-
-        
         <nav className="flex items-center gap-5 overflow-x-auto border-t border-gray-100 px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden">
           {navlists.map((nav) => {
             const Icon = nav.icon;
@@ -226,26 +231,40 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
               <Link
                 key={nav.title}
                 to={nav.href}
-                className={`relative flex shrink-0 flex-col items-center gap-1 py-1 text-xs transition font-[inherit] ${
+                className={`group relative flex shrink-0 flex-col items-center gap-0.5 pt-0.5 pb-1.5 text-xs transition font-[inherit] ${
                   active
-                    ? "font-semibold text-gray-900 after:absolute after:bottom-0 after:left-1/2 after:h-[2.5px] after:w-10 after:-translate-x-1/2 after:rounded-full after:bg-gray-900"
-                    : "text-gray-500 hover:text-gray-900"
+                    ? "font-bold text-black after:absolute after:bottom-0 after:left-1/2 after:h-[2.5px] after:w-10 after:-translate-x-1/2 after:rounded-full after:bg-gray-900"
+                    : "font-medium text-gray-700 hover:text-black"
                 }`}
               >
-                <Icon size={20} strokeWidth={1.8} />
-                <span>{nav.title}</span>
+                {nav.image ? (
+                  <img
+                    src={nav.image}
+                    alt={nav.title}
+                    className={`h-9 w-9 shrink-0 object-contain transition-transform duration-200 ${
+                      active
+                        ? "scale-105 opacity-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.12)]"
+                        : "opacity-80 group-hover:opacity-100"
+                    }`}
+                  />
+                ) : Icon ? (
+                  <Icon size={20} strokeWidth={1.8} />
+                ) : null}
+                <span className={active ? "font-bold text-black" : "font-medium"}>
+                  {nav.title}
+                </span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Search Bar */}
+        
         <div className="search-bar flex justify-center border-b border-gray-200 px-4 pt-3 pb-6 md:pb-7">
-          {/* Desktop & Tablet Search Bar */}
+         
           <div className="hidden w-full max-w-[910px] grid-cols-[1fr_1px_1fr_1px_1fr_auto] items-stretch overflow-hidden rounded-full border border-gray-200 bg-white shadow-md md:grid">
-            {/* Where */}
+          
             <button className="where relative z-10 flex h-full w-full flex-col items-start justify-center rounded-full px-5 py-3 text-left transition-colors duration-200 hover:bg-[#EBEBEB] lg:px-7">
-              <span className="text-[12px] font-semibold text-gray-900">
+              <span className="text-[12px] font-semibold text-gray-700">
                 Where
               </span>
               <span className="truncate text-sm text-gray-500">
@@ -253,24 +272,24 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
               </span>
             </button>
 
-            {/* Divider 1 */}
+            
             <div className="divider my-2 w-px bg-gray-200" />
 
-            {/* When */}
+            
             <button className="when relative z-10 flex h-full w-full flex-col items-start justify-center rounded-full px-5 py-3 text-left transition-colors duration-200 hover:bg-[#EBEBEB] lg:px-7">
-              <span className="text-[12px] font-semibold text-gray-900">
+              <span className="text-[12px] font-semibold text-gray-700">
                 When
               </span>
               <span className="truncate text-sm text-gray-500">Add dates</span>
             </button>
 
-            {/* Divider 2 */}
+            
             <div className="divider my-2 w-px bg-gray-200" />
 
-            {/* Type of Service + Search */}
+         
             <div className="service relative z-10 flex h-full w-full rounded-full transition-colors duration-200 hover:bg-[#EBEBEB]">
               <button className="flex h-full min-w-0 flex-1 flex-col items-start justify-center rounded-full px-5 py-3 text-left lg:px-7">
-                <span className="truncate text-[12px] font-semibold text-gray-900">
+                <span className="truncate text-[12px] font-semibold text-gray-700">
                   Type of service
                 </span>
                 <span className="truncate text-sm text-gray-500">

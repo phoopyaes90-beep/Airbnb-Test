@@ -3,7 +3,6 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import ListingCard from "./ListingCard";
 import type { ListingItem } from "../../types/stay&homeType";
 
-
 type ListingSectionProps = {
   title: string;
   subtitle?: string;
@@ -12,8 +11,13 @@ type ListingSectionProps = {
   onOpenAuth: () => void;
 };
 
-
-const ListingSection = ({ title, subtitle, href = "#", items,onOpenAuth }: ListingSectionProps) => {
+const ListingSection = ({
+  title,
+  subtitle,
+  href = "#",
+  items,
+  onOpenAuth,
+}: ListingSectionProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const handleScroll = (direction: "left" | "right") => {
@@ -25,12 +29,12 @@ const ListingSection = ({ title, subtitle, href = "#", items,onOpenAuth }: Listi
   };
 
   return (
-    <section className="mx-auto max-w-[1440px] px-8 py-8">
-      <div className="mb-4 flex items-start justify-between">
+    <section className="mx-auto max-w-[1440px] px-8 py-5 font-sans antialiased ">
+      <div className="mb-5 flex items-start justify-between">
         <div>
           <a
             href={href}
-            className="group flex items-center gap-2 text-[22px] font-semibold tracking-tight text-gray-900"
+            className="group flex items-center gap-2 text-[22px] font-semibold leading-7 tracking-[-0.015em] text-gray-900"
           >
             <span>{title}</span>
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 transition group-hover:bg-gray-200">
@@ -39,7 +43,9 @@ const ListingSection = ({ title, subtitle, href = "#", items,onOpenAuth }: Listi
           </a>
 
           {subtitle && (
-            <p className="mt-1 text-sm text-gray-500">{subtitle}</p>
+            <p className="mt-1 text-sm font-normal leading-5 tracking-[0.005em] text-gray-500">
+              {subtitle}
+            </p>
           )}
         </div>
 
@@ -63,17 +69,14 @@ const ListingSection = ({ title, subtitle, href = "#", items,onOpenAuth }: Listi
         </div>
       </div>
 
-   <div
-  ref={scrollRef}
-  className="grid grid-cols-1 gap-4 pb-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
->
- {items.map((item) => (
-  <ListingCard key={item.id} item={item} onOpenAuth={onOpenAuth} />
-))}
-
-</div>
-
-
+      <div
+        ref={scrollRef}
+        className="grid grid-cols-1 gap-4 pb-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
+      >
+        {items.map((item) => (
+          <ListingCard key={item.id} item={item} onOpenAuth={onOpenAuth} />
+        ))}
+      </div>
     </section>
   );
 };

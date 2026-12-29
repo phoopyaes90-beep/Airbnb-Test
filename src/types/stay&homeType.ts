@@ -14,3 +14,17 @@ export type ListingSectionData = {
   href: string;
   items: ListingItem[];
 };
+
+export type PhotoItem = {
+  src:string
+  alt:string
+
+}
+
+export type ListingExtras = {
+  subtitle?: string
+  specs?: string
+  reviewsCount?: number
+  priceBadge?: string
+  photos?: PhotoItem[]
+}

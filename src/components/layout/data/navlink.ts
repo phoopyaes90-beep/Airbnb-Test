@@ -1,31 +1,29 @@
-import { Compass, ConciergeBell, Globe, Hotel, House } from "lucide-react";
 import type { NavItem } from "../../../types/navType";
-
 
 export const navlists: NavItem[] = [
   {
     title: "All",
     href: "/",
-    icon: Globe,
+    image: "/public/all.png",
   },
   {
     title: "Homes",
     href: "/homes",
-    icon: House,
+    image: "/public/home.png",
   },
   {
     title: "Hotels",
     href: "/hotels",
-    icon: Hotel,
+    image: "/public/hotel.png",
   },
   {
     title: "Experiences",
     href: "/experiences",
-    icon: Compass,
+    image: "/public/experience.png",
   },
   {
     title: "Services",
     href: "/services",
-    icon: ConciergeBell,
+    image: "/public/service.png",
   },
 ];
