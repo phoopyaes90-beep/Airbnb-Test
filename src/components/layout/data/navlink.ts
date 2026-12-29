@@ -1,29 +1,34 @@
 import type { NavItem } from "../../../types/navType";
+import allImg from "../../../assets/all.png";
+import homeImg from "../../../assets/home.png";
+import hotelImg from "../../../assets/hotel.png";
+import experienceImg from "../../../assets/experience.png";
+import serviceImg from "../../../assets/service.png";
 
 export const navlists: NavItem[] = [
   {
     title: "All",
     href: "/",
-    image: "/public/all.png",
+    image: allImg,
   },
   {
     title: "Homes",
     href: "/homes",
-    image: "/public/home.png",
+    image: homeImg,
   },
   {
     title: "Hotels",
     href: "/hotels",
-    image: "/public/hotel.png",
+    image: hotelImg,
   },
   {
     title: "Experiences",
     href: "/experiences",
-    image: "/public/experience.png",
+    image: experienceImg,
   },
   {
     title: "Services",
     href: "/services",
-    image: "/public/service.png",
+    image: serviceImg,
   },
 ];
