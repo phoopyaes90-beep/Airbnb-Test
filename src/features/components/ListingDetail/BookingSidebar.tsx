@@ -24,12 +24,12 @@ export const BookingSidebar = ({
 }: BookingSidebarProps) => (
   <aside className="w-full min-w-0 lg:col-span-5 lg:max-w-[420px] lg:justify-self-end">
     <div style={{ top: `${headerOffset}px` }} className="space-y-4 lg:sticky">
-      <div className="flex items-center justify-center gap-2.5 rounded-2xl border border-gray-200 bg-white px-5 py-3.5 text-sm font-medium text-gray-900 shadow-sm">
+      <div className="flex items-center justify-center gap-2.5 rounded-[10px] border border-gray-200 bg-white px-5 py-3.5 text-sm font-medium text-gray-900 shadow-sm">
         <Tag className="h-4 w-4 shrink-0 text-[#E00B5A]" />
         <span>{priceBadge}</span>
       </div>
 
-      <div className="space-y-4 rounded-2xl border border-gray-200 bg-white px-6 py-7 shadow-xl">
+      <div className="space-y-4 rounded-[12px] border border-gray-200 bg-white px-6 py-7 shadow-xl">
         <div className="flex flex-wrap items-baseline gap-2">
           <span className="text-base text-gray-400 line-through">
             ¥138,078 JPY
