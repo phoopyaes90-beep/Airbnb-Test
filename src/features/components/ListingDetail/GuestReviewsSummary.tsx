@@ -308,7 +308,7 @@ export const GuestReviewsSummary = ({
                   onClick={() =>
                     setSelectedMention((prev) => (prev === label ? null : label))
                   }
-                  className={`inline-flex h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 text-[15px] shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-all duration-200 ${
+                  className={`inline-flex h-12 shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] border px-3.5 text-[14px] shadow-[0_2px_10px_rgba(0,0,0,0.06)] transition-all duration-200 ${
                     active
                       ? "border-gray-900 bg-gray-900 font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.14)]"
                       : "border-gray-100 bg-white text-gray-900 hover:border-gray-300 hover:shadow-[0_4px_14px_rgba(0,0,0,0.09)]"
