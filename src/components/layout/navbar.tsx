@@ -8,9 +8,13 @@ import {
 } from "lucide-react";
 import type { NavItem } from "../../types/navType";
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import AuthModal from "../auth/AuthModal";
 import { navlists } from "./data/navlink";
 import NavbarSkeleton from "./ui/NavbarSkeleton";
+
+gsap.registerPlugin(useGSAP);
 
 type NavbarProps = {
   isLoading?: boolean;
@@ -31,6 +35,35 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+    useGSAP(
+    () => {
+      if (isLoading) return;
+
+      gsap.fromTo(
+        "[data-nav-img]",
+        {
+          opacity: 0,
+          scale: 0.65,
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.65,
+          ease: "back.out(2.3)",
+          stagger: {
+            each: 0.1,
+            from: "start",
+          },
+          clearProps: "transform",
+        }
+      );
+    },
+    { scope: headerRef, dependencies: [isLoading] }
+  );
+
+
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -66,7 +99,10 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-gray-100 font-sans antialiased">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-50 w-full bg-gray-100 font-sans antialiased"
+      >
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
           <Link to="/" className="shrink-0">
             <img
@@ -92,14 +128,16 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 >
                   {nav.image ? (
                     <img
-                      src={nav.image}
-                      alt={nav.title}
-                      className={`h-10 w-10 shrink-0 object-contain transition-transform duration-200 lg:h-12 lg:w-12 ${
-                        active
-                          ? "scale-105 opacity-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)]"
-                          : "opacity-80 group-hover:scale-105 group-hover:opacity-100"
-                      }`}
-                    />
+  src={nav.image}
+  alt={nav.title}
+  data-nav-img
+  className={`h-10 w-10 shrink-0 origin-center object-contain will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.18] lg:h-12 lg:w-12 ${
+    active
+      ? "scale-105 opacity-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)] group-hover:scale-[1.2]"
+      : "opacity-80 group-hover:opacity-100"
+  }`}
+/>
+
                   ) : Icon ? (
                     <Icon size={24} strokeWidth={1.8} className="lg:h-7 lg:w-7" />
                   ) : null}
@@ -238,15 +276,17 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 }`}
               >
                 {nav.image ? (
-                  <img
-                    src={nav.image}
-                    alt={nav.title}
-                    className={`h-9 w-9 shrink-0 object-contain transition-transform duration-200 ${
-                      active
-                        ? "scale-105 opacity-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.12)]"
-                        : "opacity-80 group-hover:opacity-100"
-                    }`}
-                  />
+                <img
+  src={nav.image}
+  alt={nav.title}
+  data-nav-img
+  className={`h-9 w-9 shrink-0 origin-center object-contain will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.18] ${
+    active
+      ? "scale-105 opacity-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.12)] group-hover:scale-[1.2]"
+      : "opacity-80 group-hover:opacity-100"
+  }`}
+/>
+
                 ) : Icon ? (
                   <Icon size={20} strokeWidth={1.8} />
                 ) : null}
@@ -258,11 +298,8 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
           })}
         </nav>
 
-        
         <div className="search-bar flex justify-center border-b border-gray-200 px-4 pt-3 pb-6 md:pb-7">
-         
           <div className="hidden w-full max-w-[910px] grid-cols-[1fr_1px_1fr_1px_1fr_auto] items-stretch overflow-hidden rounded-full border border-gray-200 bg-white shadow-md md:grid">
-          
             <button className="where relative z-10 flex h-full w-full flex-col items-start justify-center rounded-full px-5 py-3 text-left transition-colors duration-200 hover:bg-[#EBEBEB] lg:px-7">
               <span className="text-[12px] font-semibold text-gray-700">
                 Where
@@ -272,10 +309,8 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
               </span>
             </button>
 
-            
             <div className="divider my-2 w-px bg-gray-200" />
 
-            
             <button className="when relative z-10 flex h-full w-full flex-col items-start justify-center rounded-full px-5 py-3 text-left transition-colors duration-200 hover:bg-[#EBEBEB] lg:px-7">
               <span className="text-[12px] font-semibold text-gray-700">
                 When
@@ -283,10 +318,8 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
               <span className="truncate text-sm text-gray-500">Add dates</span>
             </button>
 
-            
             <div className="divider my-2 w-px bg-gray-200" />
 
-         
             <div className="service relative z-10 flex h-full w-full rounded-full transition-colors duration-200 hover:bg-[#EBEBEB]">
               <button className="flex h-full min-w-0 flex-1 flex-col items-start justify-center rounded-full px-5 py-3 text-left lg:px-7">
                 <span className="truncate text-[12px] font-semibold text-gray-700">
