@@ -1,13 +1,14 @@
-import { useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import ListingCard from "./ListingCard";
-import type { ListingItem } from "../../types/stay&homeType";
+import type { Hotel } from "../../services/hotelList/schema";
+import { useAuth } from "../../contexts/authContext";
 
 type ListingSectionProps = {
   title: string;
   subtitle?: string;
   href?: string;
-  items: ListingItem[];
+  items: Hotel[];
   onOpenAuth: () => void;
 };
 
@@ -19,6 +20,66 @@ const ListingSection = ({
   onOpenAuth,
 }: ListingSectionProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { user, isAuthenticated, isLoading: isAuthLoading } = useAuth();
+
+  const authUser = user as
+    | { id?: string | number; email?: string | null }
+    | null
+    | undefined;
+
+  const storageKey = useMemo(() => {
+    if (!isAuthenticated || !authUser) return null;
+    const identifier = authUser.id ?? authUser.email;
+    return identifier ? `favorites_${String(identifier)}` : null;
+  }, [authUser, isAuthenticated]);
+
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!storageKey) {
+      setFavoriteIds([]);
+      return;
+    }
+
+    try {
+      const raw = localStorage.getItem(storageKey);
+      const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+      if (Array.isArray(parsed)) {
+        setFavoriteIds(parsed.map((id) => String(id)));
+      } else {
+        setFavoriteIds([]);
+      }
+    } catch {
+      setFavoriteIds([]);
+    }
+  }, [storageKey]);
+
+  const handleToggleFavorite = useCallback(
+    (id: string) => {
+      if (isAuthLoading) return;
+
+      if (!isAuthenticated || !storageKey) {
+        onOpenAuth();
+        return;
+      }
+
+      setFavoriteIds((prev) => {
+        const exists = prev.includes(id);
+        const next = exists
+          ? prev.filter((item) => item !== id)
+          : [...prev, id];
+
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {
+          // Ignore storage quota/access errors
+        }
+
+        return next;
+      });
+    },
+    [isAuthLoading, isAuthenticated, onOpenAuth, storageKey]
+  );
 
   const handleScroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return;
@@ -29,7 +90,7 @@ const ListingSection = ({
   };
 
   return (
-    <section className="mx-auto max-w-[1440px] px-8 py-5 font-sans antialiased ">
+    <section className="mx-auto max-w-[1440px] px-8 py-5 font-sans antialiased">
       <div className="mb-5 flex items-start justify-between">
         <div>
           <a
@@ -74,7 +135,13 @@ const ListingSection = ({
         className="grid grid-cols-1 gap-4 pb-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
       >
         {items.map((item) => (
-          <ListingCard key={item.id} item={item} onOpenAuth={onOpenAuth} />
+          <ListingCard
+            key={item.id}
+            item={item}
+            onOpenAuth={onOpenAuth}
+            isFavorite={isAuthenticated && favoriteIds.includes(item.id)}
+            onToggleFavorite={() => handleToggleFavorite(item.id)}
+          />
         ))}
       </div>
     </section>

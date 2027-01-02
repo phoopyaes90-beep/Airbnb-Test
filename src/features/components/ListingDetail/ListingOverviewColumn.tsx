@@ -4,9 +4,6 @@ import { AMENITIES_LIST } from "./data";
 import { WhereYoullSleepSection } from "./WhereYoullSleepSection";
 import { DateRangeCalendar } from "./DateRangeCalendar";
 
-const LAUREL_IMAGE_URL =
-  "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-GuestFavorite/original/78b7687c-5acf-4ef8-a5ea-eda732ae3b2f.png?im_w=120";
-
 interface BedroomSlide {
   title: string;
   beds: string;
@@ -16,6 +13,8 @@ interface BedroomSlide {
 interface ListingOverviewColumnProps {
   columnRef: RefObject<HTMLDivElement | null>;
   subtitle: string;
+  description?: string | null;
+
   specs: string;
   rating: number | string;
   reviewsCount: number | string;
@@ -35,6 +34,7 @@ interface ListingOverviewColumnProps {
 export const ListingOverviewColumn = ({
   columnRef,
   subtitle,
+  description,
   specs,
   rating,
   reviewsCount,
@@ -55,62 +55,25 @@ export const ListingOverviewColumn = ({
 
   return (
     <div ref={columnRef} className="min-w-0 space-y-6 lg:col-span-7">
-      <div className="pb-4">
+      <div className="pb-2">
         <h2 className="text-xl font-semibold text-gray-900 sm:text-[22px]">
           {subtitle}
         </h2>
-        <p className="mt-1 text-sm text-gray-600 font-semibold">{specs}</p>
-      
-      </div>
-
-      <div
-        id="reviews"
-        className="grid grid-cols-3 items-center gap-2 rounded-[10px] border border-gray-200 px-3 py-4 sm:px-5 xl:flex xl:justify-between xl:gap-4"
-      >
-        <div className="flex min-w-0 items-center justify-center gap-3 xl:justify-start">
-          <div className="flex shrink-0 items-center">
-            <img
-              src={LAUREL_IMAGE_URL}
-              alt=""
-              className="h-10 w-auto object-contain sm:h-11"
-            />
-            <span className="whitespace-nowrap px-0.5 text-center text-xs font-semibold leading-tight text-gray-900 sm:text-sm">
-              Guest <br />
-              favorite
-            </span>
-            <img
-              src={LAUREL_IMAGE_URL}
-              alt=""
-              className="h-10 w-auto -scale-x-100 object-contain sm:h-11"
-            />
-          </div>
-          <p className="hidden text-sm font-semibold text-gray-900 xl:block">
-            One of the most loved homes on Airbnb, according to guests
-          </p>
-        </div>
+        {description && (
+          <p className="mt-1 text-sm text-gray-700">{description}</p>
+        )}
+        <p className="mt-1 text-sm font-medium text-gray-600">{specs}</p>
 
         <div
-          aria-label={`Rated ${rating} out of 5 stars.`}
-          className="flex flex-col items-center justify-center text-center xl:shrink-0"
+          id="reviews"
+          className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-gray-900"
         >
-          <div className="text-sm font-semibold leading-tight text-gray-900 sm:text-base">
-            {rating}
-          </div>
-          <div className="mt-0.5 flex justify-center text-gray-900">
-            {[0, 1, 2, 3, 4].map((star) => (
-              <Star
-                key={star}
-                className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3"
-              />
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-col items-center justify-center border-l border-gray-200 pl-2 text-center sm:pl-5 xl:shrink-0">
-          <div className="text-sm font-semibold leading-tight text-gray-900 sm:text-base">
-            {reviewsCount}
-          </div>
-          <div className="text-xs font-semibold text-gray-900 underline">Reviews</div>
+          <Star className="h-4 w-4 fill-current text-gray-900" />
+          <span className="tabular-nums">{rating}</span>
+          <span className="text-gray-400">·</span>
+          <span className="underline">
+            {reviewsCount} {Number(reviewsCount) === 1 ? "review" : "reviews"}
+          </span>
         </div>
       </div>
 

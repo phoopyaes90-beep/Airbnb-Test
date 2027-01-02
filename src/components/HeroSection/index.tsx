@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { listingSections } from "./data";
 import ListingSection from "./ListingSection";
 import ListingSectionSkeleton from "../layout/ui/ListingSectionSkeleton";
 import AuthModal from "../auth/AuthModal";
-
+import { useAuth } from "../../contexts/authContext";
+import { useHotelsQuery } from "../../services/hotelList/queries";
 
 type HeroSectionProps = {
   isLoading?: boolean;
@@ -11,32 +11,45 @@ type HeroSectionProps = {
 
 const HeroSection = ({ isLoading = false }: HeroSectionProps) => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
+  const {
+    data: hotels = [],
+    isLoading: isHotelsLoading,
+    isError,
+  } = useHotelsQuery();
 
-  if (isLoading) {
+  const showLoading = isLoading || isHotelsLoading;
+
+  const handleOpenAuth = () => {
+    if (isAuthLoading || isAuthenticated) return;
+    setIsAuthOpen(true);
+  };
+
+  if (showLoading) {
     return (
       <div>
-        {listingSections.map((section) => (
-          <ListingSectionSkeleton
-            key={section.id}
-            cardCount={section.items.length || 6}
-          />
-        ))}
+        <ListingSectionSkeleton cardCount={6} />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="py-10 text-center text-sm text-red-600">
+        Failed to load hotels.
       </div>
     );
   }
 
   return (
     <div>
-      {listingSections.map((section) => (
-        <ListingSection
-          key={section.id}
-          title={section.title}
-          subtitle={section.subtitle}
-          href={section.href}
-          items={section.items}
-          onOpenAuth={() => setIsAuthOpen(true)}
-        />
-      ))}
+      <ListingSection
+        title="Hotels Lists"
+        subtitle="Explore available hotels"
+        href="/hotels"
+        items={hotels}
+        onOpenAuth={handleOpenAuth}
+      />
 
       <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
     </div>

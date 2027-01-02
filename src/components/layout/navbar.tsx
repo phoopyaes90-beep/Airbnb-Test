@@ -3,6 +3,7 @@ import {
   CircleUserRound,
   Globe,
   HelpCircle,
+  LogOut,
   Menu,
   Search,
 } from "lucide-react";
@@ -11,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import AuthModal from "../auth/AuthModal";
+import { useAuth } from "../../contexts/authContext";
 import { navlists } from "./data/navlink";
 import NavbarSkeleton from "./ui/NavbarSkeleton";
 
@@ -25,6 +27,8 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
     select: (state) => state.location.pathname,
   });
 
+  const { user, isLoading: isAuthLoading, logout } = useAuth();
+
   const isNavActive = (nav: NavItem) => {
     if (pathname === "/" || pathname === "/homes") {
       return nav.title === "All";
@@ -34,10 +38,11 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
 
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
 
-    useGSAP(
+  useGSAP(
     () => {
       if (isLoading) return;
 
@@ -62,8 +67,6 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
     },
     { scope: headerRef, dependencies: [isLoading] }
   );
-
-
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -92,6 +95,25 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
     setIsMenuOpen(false);
     setIsAuthOpen(true);
   };
+
+  const handleLogout = async () => {
+    if (isLoggingOut) return;
+    setIsLoggingOut(true);
+    try {
+      await logout();
+    } finally {
+      setIsLoggingOut(false);
+      setIsMenuOpen(false);
+    }
+  };
+
+  const displayName = user?.name?.trim() || user?.email || "Account";
+  const userRole = user?.role ?? "MEMBER";
+  const initials = displayName
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
 
   if (isLoading) {
     return <NavbarSkeleton />;
@@ -128,16 +150,15 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 >
                   {nav.image ? (
                     <img
-  src={nav.image}
-  alt={nav.title}
-  data-nav-img
-  className={`h-10 w-10 shrink-0 origin-center object-contain will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.18] lg:h-12 lg:w-12 ${
-    active
-      ? "scale-105 opacity-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)] group-hover:scale-[1.2]"
-      : "opacity-80 group-hover:opacity-100"
-  }`}
-/>
-
+                      src={nav.image}
+                      alt={nav.title}
+                      data-nav-img
+                      className={`h-10 w-10 shrink-0 origin-center object-contain will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.18] lg:h-12 lg:w-12 ${
+                        active
+                          ? "scale-105 opacity-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.12)] group-hover:scale-[1.2]"
+                          : "opacity-80 group-hover:opacity-100"
+                      }`}
+                    />
                   ) : Icon ? (
                     <Icon size={24} strokeWidth={1.8} className="lg:h-7 lg:w-7" />
                   ) : null}
@@ -157,19 +178,38 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
               onClick={openAuthFromMenu}
               className="hidden rounded-full px-4 py-3 text-[15px] font-semibold text-gray-900 hover:bg-gray-200/70 lg:block"
             >
-              Become a host
+              {userRole === "HOST" ? "Host dashboard" : "Become a host"}
             </button>
 
             <button
               type="button"
               onClick={() => {
                 setIsMenuOpen(false);
-                setIsAuthOpen(true);
+                if (!user) {
+                  setIsAuthOpen(true);
+                } else {
+                  setIsMenuOpen((prev) => !prev);
+                }
               }}
               aria-label="Account"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-300 bg-gray-300 shadow-sm hover:shadow-md"
+              className="flex h-9 items-center gap-1.5 rounded-full border border-gray-300 bg-white px-1.5 shadow-sm hover:shadow-md"
             >
-              <CircleUserRound size={19} className="text-gray-500" />
+              {isAuthLoading ? (
+                <span className="h-6 w-6 animate-pulse rounded-full bg-gray-200" />
+              ) : user ? (
+                <>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-900 text-[11px] font-semibold text-white">
+                    {initials || "U"}
+                  </span>
+                  <span className="hidden max-w-[96px] truncate pr-1 text-xs font-semibold text-gray-900 sm:inline">
+                    {displayName}
+                  </span>
+                </>
+              ) : (
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-300">
+                  <CircleUserRound size={19} className="text-gray-500" />
+                </span>
+              )}
             </button>
 
             <button
@@ -183,6 +223,27 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
             </button>
             {isMenuOpen && (
               <div className="absolute right-0 top-12 z-50 w-72 overflow-hidden rounded-2xl border border-gray-200 bg-white py-2 shadow-[0_12px_32px_rgba(0,0,0,0.14)]">
+                {user && (
+                  <>
+                    <div className="px-4 py-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="truncate text-sm font-semibold text-gray-900">
+                          {displayName}
+                        </p>
+                        <span className="shrink-0 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold uppercase text-[#DF1463]">
+                          {userRole}
+                        </span>
+                      </div>
+                      {user.email && (
+                        <p className="mt-0.5 truncate text-xs text-gray-500">
+                          {user.email}
+                        </p>
+                      )}
+                    </div>
+                    <div className="my-1.5 border-t border-gray-200" />
+                  </>
+                )}
+
                 <button
                   type="button"
                   onClick={() => setIsMenuOpen(false)}
@@ -210,7 +271,7 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 >
                   <div>
                     <p className="text-sm font-semibold text-gray-900">
-                      Become a host
+                      {userRole === "HOST" ? "Host dashboard" : "Become a host"}
                     </p>
                     <p className="mt-0.5 text-xs leading-relaxed text-gray-500">
                       It's easy to start hosting and earn extra income.
@@ -249,13 +310,25 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
 
                 <div className="my-1.5 border-t border-gray-200" />
 
-                <button
-                  type="button"
-                  onClick={openAuthFromMenu}
-                  className="block w-full px-4 py-3 text-left text-sm font-medium text-gray-900 transition hover:bg-gray-50"
-                >
-                  Log in or sign up
-                </button>
+                {user ? (
+                  <button
+                    type="button"
+                    disabled={isLoggingOut}
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+                  >
+                    <LogOut size={17} />
+                    <span>{isLoggingOut ? "Logging out..." : "Log out"}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={openAuthFromMenu}
+                    className="block w-full px-4 py-3 text-left text-sm font-medium text-gray-900 transition hover:bg-gray-50"
+                  >
+                    Log in or sign up
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -276,17 +349,16 @@ const Navbar = ({ isLoading = false }: NavbarProps) => {
                 }`}
               >
                 {nav.image ? (
-                <img
-  src={nav.image}
-  alt={nav.title}
-  data-nav-img
-  className={`h-9 w-9 shrink-0 origin-center object-contain will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.18] ${
-    active
-      ? "scale-105 opacity-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.12)] group-hover:scale-[1.2]"
-      : "opacity-80 group-hover:opacity-100"
-  }`}
-/>
-
+                  <img
+                    src={nav.image}
+                    alt={nav.title}
+                    data-nav-img
+                    className={`h-9 w-9 shrink-0 origin-center object-contain will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.18] ${
+                      active
+                        ? "scale-105 opacity-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.12)] group-hover:scale-[1.2]"
+                        : "opacity-80 group-hover:opacity-100"
+                    }`}
+                  />
                 ) : Icon ? (
                   <Icon size={20} strokeWidth={1.8} />
                 ) : null}
