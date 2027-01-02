@@ -4,6 +4,9 @@ import { AMENITIES_LIST } from "./data";
 import { WhereYoullSleepSection } from "./WhereYoullSleepSection";
 import { DateRangeCalendar } from "./DateRangeCalendar";
 
+const LAUREL_IMAGE_URL =
+  "https://a0.muscache.com/im/pictures/airbnb-platform-assets/AirbnbPlatformAssets-GuestFavorite/original/78b7687c-5acf-4ef8-a5ea-eda732ae3b2f.png?im_w=120";
+
 interface BedroomSlide {
   title: string;
   beds: string;
@@ -14,7 +17,6 @@ interface ListingOverviewColumnProps {
   columnRef: RefObject<HTMLDivElement | null>;
   subtitle: string;
   description?: string | null;
-
   specs: string;
   rating: number | string;
   reviewsCount: number | string;
@@ -53,6 +55,10 @@ export const ListingOverviewColumn = ({
   const [showOriginal, setShowOriginal] = useState(false);
   const [showSummaryNote, setShowSummaryNote] = useState(false);
 
+  const numericRating = Number(rating) || 0;
+  const formattedRating = numericRating.toFixed(2);
+  const numericReviews = Number(reviewsCount) || 0;
+
   return (
     <div ref={columnRef} className="min-w-0 space-y-6 lg:col-span-7">
       <div className="pb-2">
@@ -64,16 +70,68 @@ export const ListingOverviewColumn = ({
         )}
         <p className="mt-1 text-sm font-medium text-gray-600">{specs}</p>
 
-        <div
-          id="reviews"
-          className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-gray-900"
-        >
+        <div className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-gray-900">
           <Star className="h-4 w-4 fill-current text-gray-900" />
-          <span className="tabular-nums">{rating}</span>
+          <span className="tabular-nums">{numericRating.toFixed(1)}</span>
           <span className="text-gray-400">·</span>
-          <span className="underline">
-            {reviewsCount} {Number(reviewsCount) === 1 ? "review" : "reviews"}
-          </span>
+          <a href="#reviews" className="underline">
+            95 {numericReviews === 1 ? "review" : "reviews"}
+          </a>
+        </div>
+      </div>
+
+      <div
+        id="reviews"
+        className="grid grid-cols-3 items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-5 sm:px-6 xl:flex xl:justify-between xl:gap-6"
+      >
+        <div className="flex min-w-0 items-center justify-center gap-4 xl:justify-start">
+          <div className="flex shrink-0 items-center">
+            <img
+              src={LAUREL_IMAGE_URL}
+              alt=""
+              className="h-11 w-auto object-contain sm:h-12"
+            />
+            <span className="whitespace-nowrap px-0.5 text-center text-xs font-semibold leading-tight text-gray-900 sm:text-sm">
+              Guest
+              <br />
+              favorite
+            </span>
+            <img
+              src={LAUREL_IMAGE_URL}
+              alt=""
+              className="h-11 w-auto -scale-x-100 object-contain sm:h-12"
+            />
+          </div>
+
+          <p className="hidden max-w-[240px] text-sm font-semibold leading-snug text-gray-900 xl:block">
+            One of the most loved homes on Airbnb, according to guests
+          </p>
+        </div>
+
+        <div
+          aria-label={`Rated ${formattedRating} out of 5 stars.`}
+          className="flex flex-col items-center justify-center border-l border-gray-200 pl-3 text-center sm:pl-6 xl:shrink-0"
+        >
+          <div className="text-base font-bold leading-tight tabular-nums text-gray-900 sm:text-lg">
+            {formattedRating}
+          </div>
+          <div className="mt-1 flex justify-center text-gray-900">
+            {[0, 1, 2, 3, 4].map((star) => (
+              <Star
+                key={star}
+                className="h-3 w-3 fill-current sm:h-3.5 sm:w-3.5"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center justify-center border-l border-gray-200 pl-3 text-center sm:pl-6 xl:shrink-0">
+          <div className="text-base font-bold leading-tight tabular-nums text-gray-900 sm:text-lg">
+            95
+          </div>
+          <div className="mt-0.5 text-xs font-semibold text-gray-900 underline">
+            Reviews
+          </div>
         </div>
       </div>
 
@@ -107,7 +165,7 @@ export const ListingOverviewColumn = ({
               Attentive hosting from Ni
             </h3>
             <p className="text-sm text-gray-600">
-              Several guests praise Ni's quick, helpful communication and
+              Several guests praise Ni&apos;s quick, helpful communication and
               attentive hosting.
             </p>
           </div>
